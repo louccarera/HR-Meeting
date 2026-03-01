@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Test</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: auto; }
+    .question { margin-bottom: 20px; }
+    button { padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>Quiz Rapid</h1>
+<div id="quiz"></div>
+<button onclick="checkAnswers()">Finalizează</button>
+<h2 id="result"></h2>
+
+<script>
+const quizData = [
+  {
+    question: "Care este capitala Franței?",
+    answers: ["Berlin", "Madrid", "Paris", "Roma"],
+    correct: 2
+  },
+  {
+    question: "2 + 2 = ?",
+    answers: ["3", "4", "5", "6"],
+    correct: 1
+  },
+  {
+    question: "Ce limbaj rulăm acum?",
+    answers: ["Python", "Java", "JavaScript", "C++"],
+    correct: 2
+  }
+];
+
+const quizContainer = document.getElementById("quiz");
+
+quizData.forEach((q, index) => {
+  const div = document.createElement("div");
+  div.classList.add("question");
+
+  div.innerHTML = `
+    <p><b>${q.question}</b></p>
+    ${q.answers.map((answer, i) => `
+      <label>
+        <input type="radio" name="question${index}" value="${i}">
+        ${answer}
+      </label><br>
+    `).join("")}
+  `;
+
+  quizContainer.appendChild(div);
+});
+
+function checkAnswers() {
+  let score = 0;
+
+  quizData.forEach((q, index) => {
+    const selected = document.querySelector(`input[name="question${index}"]:checked`);
+    if (selected && parseInt(selected.value) === q.correct) {
+      score++;
+    }
+  });
+
+  document.getElementById("result").innerText =
+    `Ai obținut ${score} din ${quizData.length} puncte!`;
+}
+</script>
+
+</body>
+</html>
